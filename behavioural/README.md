@@ -16,6 +16,8 @@ Behavioral design patterns are a category of design patterns that deal with obje
 
 6. [**Observer Pattern**](./observer): Defines a one-to-many dependency between objects so that when one object changes state, all its dependents are notified and updated automatically.
 
+7. [**Strategy Pattern**](./strategy): Defines a family of algorithms, encapsulates each one, and makes them interchangeable at runtime.
+
 ## Conclusion
 
 Behavioral design patterns offer various techniques for improved interaction between diverse objects, encapsulating behaviors in an object and delegating responsibilities. By understanding and applying these patterns, developers can ensure that system components interact in a robust and flexible manner. For more detailed information on each behavioral design pattern, please refer to the respective documentation and examples in the corresponding directories.
