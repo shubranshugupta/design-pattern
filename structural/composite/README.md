@@ -3,7 +3,7 @@
 The Composite Design Pattern is a structural design pattern that allows you to compose objects into tree structures and then work with these structures as if they were individual objects. It's often used when you want to represent part-whole hierarchies of objects.
 
 <p align="center">
-    <img src="./image/composite.png" height=300 weight=300 alt="Composite Design Pattern"></img>
+    <img src="./image/composite.png" height=300 alt="Composite Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -12,9 +12,9 @@ Imagine you're developing a file system utility tool that needs to treat files a
 
 ## 😀 Solution
 
-The Composite Design Pattern provides an elegant solution to this problem. In this pattern, both the individual objects (files) and their containers (directories) implement the same interface which declares the methods that are common to both.In the context of our file system:
+The Composite Design Pattern provides an elegant solution to this problem. In this pattern, both the individual objects (files) and their containers (directories) implement the same interface which declares the methods that are common to both. In the context of our file system:
 
-1. **Component (`FileSystemEntry`)**: This is a base class that defines the common interface for the simplest objects (File) and complex containers (Directory). It would declare methods like `getSize()`, `getName()`, `search(file)`, etc.
+1. **Component (`FileSystemEntry`)**: This is an interface that declares the common operations for the simplest objects (File) and complex containers (Directory). It declares the methods `getSize()` and `getName()`.
 
 2. **Leaf (`File`)**: This class represents the leaf objects in the composition. It implements all `FileSystemEntry` operations.
 
@@ -23,7 +23,7 @@ The Composite Design Pattern provides an elegant solution to this problem. In th
 This way, you can treat files and directories uniformly. For example, to calculate the total storage used, you can simply call the `getSize()` method on the root directory, and it will recursively calculate the size of all files in all directories. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Composite design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

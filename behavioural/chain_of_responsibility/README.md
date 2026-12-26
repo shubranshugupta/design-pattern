@@ -3,7 +3,7 @@
 The Chain of Responsibility Design Pattern is a behavioral design pattern that allows an object to pass the request along the chain of potential handlers until an object handles it. It involves a series of classes that are responsible for different types of requests. Each class in the chain has a reference to the next class in the chain. If one object cannot handle the request, it passes it to the next object in the chain.
 
 <p align="center">
-    <img src="./image/chain_of_responsibility.png" height=300 weight=300 alt="Chain of Responsibility Design Pattern"></img>
+    <img src="./image/chain_of_responsibility.png" height=300 alt="Chain of Responsibility Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -17,14 +17,14 @@ The Chain of Responsibility Design Pattern provides a solution to this problem. 
 For example, you can have a `ConsoleLogger` handler for Debug messages, a `FileLogger` handler for Info messages, and an `EmailLogger` handler for Error messages. When a message comes in, it's passed along the chain until it reaches a handler that can handle messages of that level. This way, each message is handled appropriately, and you can easily add new types of messages or handlers by extending the chain. In the context of our logging system:
 
 1. **Handler Interface**: This is an interface that declares a method for handling requests. The concrete handler classes will implement this interface.
-2. **Concrete Handlers (`ConsoleLogger`, `FileLogger`, `EmailLogger`)**: These are concrete classes that implement the `Handler` interface and provide specific implementations for handling requests. For example, the `ConsoleLogger` class provides its own implementation of the `handle()` method.
+2. **Concrete Handlers (`ConsoleLogger`, `FileLogger`, `EmailLogger`)**: These are concrete classes that implement the `Handler` interface and provide specific implementations for handling requests. For example, the `ConsoleLogger` class provides its own implementation of the `handleRequest()` method.
 3. **Request (`Message`)**: This class represents the request that needs to be handled. It contains information about the request, such as the message level.
-4. **Client (`MainClass`)**: This class uses the context object to interact with the chain of responsibility. It calls the `handle()` method on the context object to handle requests.
+4. **Client (`MainClass`)**: This class builds the chain of handlers and calls the `handleRequest()` method on the first handler to handle requests.
 
-This way, you can define a series of handlers that are responsible for different types of requests and pass the request along the chain until it's handled. For example, you can create a `LoggerContext` object and use it to handle different types of messages. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Chain of Responsibility design pattern.
+This way, you can define a series of handlers that are responsible for different types of requests and pass the request along the chain until it's handled. For example, you can link the loggers into a chain and use its first handler to handle different types of messages. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Chain of Responsibility design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability
@@ -46,7 +46,7 @@ To implement the Chain of Responsibility Design Pattern, you can follow these st
 3. Create concrete handler classes that implement the `Handler` interface and provide specific implementations for handling requests.
 4. Each concrete handler class should have a reference to the next handler in the chain.
 5. Create a chain of responsibility that holds references to all the concrete handler objects and passes the request along the chain until it's handled.
-6. The client code should use the chain of responsibility to handle requests. It should call the `handle()` method on the chain to start the request handling process.
+6. The client code should use the chain of responsibility to handle requests. It should call the `handleRequest()` method on the chain to start the request handling process.
 7. When a request comes in, the chain of responsibility should pass the request along the chain until it's handled by a concrete handler.
 8. If a handler cannot handle the request, it should pass the request to the next handler in the chain.
 9. The client code should interact with the chain of responsibility to handle requests and receive responses.

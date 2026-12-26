@@ -16,7 +16,7 @@ public class AirTrafficController implements Mediator {
     }
 
     @Override
-    public void ocupiedRunway(Airplane airplane) {
+    public void occupyRunway(Airplane airplane) {
         if (runwayAvailable) {
             this.runwayAvailable = false;
             airplaneOnRunway = airplane;

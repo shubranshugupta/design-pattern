@@ -3,7 +3,7 @@
 The Factory Method design pattern is a creational pattern that provides an interface for creating objects in a superclass, but allows subclasses to alter the type of objects that will be created. This pattern is useful when a class cannot anticipate the type of objects it needs to create, or when a class wants its subclasses to decide which objects to create.
 
 <p align="center">
-    <img src="./image/factory-image.png" height=300 weight=300 alt="Factory Method Design Pattern"></img>
+    <img src="./image/factory-image.png" height=300 alt="Factory Method Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -12,11 +12,31 @@ In a graphics application, we often need to create various types of shapes like 
 
 ## 😀 Solution
 
-The Factory Method design pattern can provide a solution to this problem. We can create an interface or abstract class that defines a factory method for creating objects. Concrete classes can then implement this interface or extend the abstract class to provide specific implementations of the factory method. This way, the client code can create objects without knowing their exact classes, and the responsibility of object creation is delegated to the subclasses. This promotes loose coupling between the creator and product classes and allows for easy extensibility by adding new product classes and corresponding creator classes. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Factory Method design pattern.
+The Factory Method design pattern can provide a solution to this problem. We can create an abstract class `ShapeFactory` that declares a factory method `createShape()` and uses it in `drawShape()`. Concrete creators (`CircleFactory`, `RectangleFactory`, `SquareFactory`) then extend `ShapeFactory` and decide which `Shape` to create. This way, the client code can create objects without knowing their exact classes, and the responsibility of object creation is delegated to the subclasses. This promotes loose coupling between the creator and product classes and allows for easy extensibility by adding new product classes and corresponding creator classes. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Factory Method design pattern.
 
-<p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
-</p>
+```mermaid
+classDiagram
+    class Shape {
+        <<interface>>
+        +draw() void
+    }
+    class ShapeFactory {
+        <<abstract>>
+        #createShape()* Shape
+        +drawShape() void
+    }
+    Shape <|.. Circle
+    Shape <|.. Rectangle
+    Shape <|.. Square
+    ShapeFactory <|-- CircleFactory
+    ShapeFactory <|-- RectangleFactory
+    ShapeFactory <|-- SquareFactory
+    ShapeFactory ..> Shape : uses
+    CircleFactory ..> Circle : creates
+    RectangleFactory ..> Rectangle : creates
+    SquareFactory ..> Square : creates
+    MainClass ..> ShapeFactory : uses
+```
 
 ## 💡 Applicability
 

@@ -18,8 +18,7 @@ public class StoppedState implements State {
 
     @Override
     public void pause(Song song) {
-        song.pause();
-        mediaPlayer.setState(new PausedState(mediaPlayer));
+        System.out.println("Song is stopped, so it cannot be paused.");
     }
 
     @Override

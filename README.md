@@ -2,7 +2,7 @@
 
 ## Introduction
 
-Design patterns are reusable solutions to common software design problems. They provide proven approaches to solving specific design challenges, making software development more efficient and maintainable. By using design patterns, developers can avoid hard-to-find bugs and improve the readability of their code. This repository contains examples of various design patterns implemented in Java languages.
+Design patterns are reusable solutions to common software design problems. They provide proven approaches to solving specific design challenges, making software development more efficient and maintainable. By using design patterns, developers can avoid hard-to-find bugs and improve the readability of their code. This repository contains examples of various design patterns implemented in Java.
 
 ## History
 
@@ -30,11 +30,23 @@ Design patterns can be categorized into three main types:
 
 2. [**Structural Patterns**](./structural): These patterns deal with the composition of classes and objects, providing ways to form larger structures while keeping them flexible and efficient. Examples include Adapter, Decorator, and Composite patterns.
 
-3. [**Behavioral Patterns**](./behavioural): These patterns focus on the interaction between objects, defining communication patterns and responsibilities. Examples include Observer, Strategy, and Command patterns.
+3. [**Behavioral Patterns**](./behavioural): These patterns focus on the interaction between objects, defining communication patterns and responsibilities. Examples include Observer, State, and Command patterns.
 
 ## Usage
 
 To effectively use design patterns, it's important to understand their purpose and when to apply them. Each pattern has its own use cases and benefits, so it's crucial to choose the right pattern for the specific problem you're trying to solve.
+
+## Running the Examples
+
+You need a Java Development Kit (JDK) 8 or later. Each pattern is a standalone example with a `MainClass` in its `src` directory. Compile and run it from that directory, for example:
+
+```shell
+cd structural/decorator/src
+javac -d ../bin MainClass.java
+java -cp ../bin MainClass
+```
+
+With JDK 8, create the `bin` directory first if it does not exist. The [Command](./behavioural/command) example opens a window, so it needs a graphical desktop.
 
 ## Resources
 

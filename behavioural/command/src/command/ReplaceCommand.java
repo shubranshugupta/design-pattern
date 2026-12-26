@@ -1,5 +1,8 @@
 package command;
 
+import java.util.regex.Matcher;
+import java.util.regex.Pattern;
+
 import editor.Editor;
 
 public class ReplaceCommand extends Command {
@@ -16,7 +19,7 @@ public class ReplaceCommand extends Command {
     public boolean execute() {
         backup();
         editor.textArea.setText(editor.textArea.getText()
-                .replaceAll("(?<!\\S)" + word + "(?!\\S)", replacement));
+                .replaceAll("(?<!\\S)" + Pattern.quote(word) + "(?!\\S)", Matcher.quoteReplacement(replacement)));
         return true;
     }
 }

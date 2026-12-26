@@ -13,10 +13,10 @@ public class Boeing747 implements Airplane {
 
     @Override
     public void land() {
-        if (mediator.isRunwayAvailable()) {
+        if (!mediator.isRunwayAvailable()) {
             System.out.println("Boeing747 is waiting to land");
         }
-        mediator.ocupiedRunway(this);
+        mediator.occupyRunway(this);
     }
 
     @Override
@@ -24,7 +24,7 @@ public class Boeing747 implements Airplane {
         if (!mediator.isRunwayAvailable()) {
             System.out.println("Boeing747 is waiting to take off");
         }
-        mediator.ocupiedRunway(this);
+        mediator.occupyRunway(this);
     }
 
     @Override

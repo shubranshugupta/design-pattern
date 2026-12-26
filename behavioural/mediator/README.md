@@ -3,7 +3,7 @@
 The Mediator Design Pattern is a behavioral design pattern that reduces coupling between components of a program by making them communicate indirectly, through a special mediator object. The Mediator becomes the center of communication: components either communicate with the Mediator or through it. This pattern is useful when you have a complex system with many components that need to communicate with each other, but you want to avoid tight coupling between them.
 
 <p align="center">
-    <img src="./image/mediator.png" height=300 weight=300 alt="Mediator Design Pattern"></img>
+    <img src="./image/mediator.png" height=300 alt="Mediator Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -12,18 +12,43 @@ Imagine you're developing a system to simulate air traffic control. The system i
 
 ## 😀 Solution
 
-The Mediator Design Pattern provides a solution to this problem. You can create an `AirTrafficControl` class that acts as a mediator between the different object of `Airplane` class. The airplanes communicate with the `AirTrafficControl` when they want to take off, land, or move around the airport. For example, when an object of `Airplane` class wants to take off, it sends a request to the `AirTrafficControl`. The `AirTrafficControl` checks if the runway is clear and then sends a response to the airplane, allowing it to take off. Similarly, when an airplane wants to land, it sends a request to the `AirTrafficControl`, which checks if the runway is clear and then sends a response to the airplane, allowing it to land. This way, the `Airplane` are decoupled from each other, and the `AirTrafficControl` can ensure that the airplanes coordinate their actions safely and efficiently. In the context of our air traffic control system:
+The Mediator Design Pattern provides a solution to this problem. You can create an `AirTrafficController` class that acts as a mediator between the different object of `Airplane` class. The airplanes communicate with the `AirTrafficController` when they want to take off, land, or move around the airport. For example, when an object of `Airplane` class wants to take off, it sends a request to the `AirTrafficController`. The `AirTrafficController` checks if the runway is clear and then sends a response to the airplane, allowing it to take off. Similarly, when an airplane wants to land, it sends a request to the `AirTrafficController`, which checks if the runway is clear and then sends a response to the airplane, allowing it to land. This way, the `Airplane` are decoupled from each other, and the `AirTrafficController` can ensure that the airplanes coordinate their actions safely and efficiently. In the context of our air traffic control system:
 
-1. **Mediator (`AirTrafficControl`)**: This class acts as a mediator between the different objects of `Airplane` class. It provides methods for the airplanes to communicate with each other indirectly.
-2. **Colleague (`Airplane`)**: This class represents the airplanes in the system. It communicates with the mediator (`AirTrafficControl`) when it wants to take off, land, or move around the airport.
+1. **Mediator (`AirTrafficController`)**: This class acts as a mediator between the different objects of `Airplane` class. It provides methods for the airplanes to communicate with each other indirectly.
+2. **Colleague (`Airplane`)**: This class represents the airplanes in the system. It communicates with the mediator (`AirTrafficController`) when it wants to take off, land, or move around the airport.
 3. **Client (`MainClass`)**: This class uses the mediator object to interact with the airplane objects. It creates airplane objects and sends requests to the mediator to coordinate their actions.
-4. **Concrete Colleagues (`Boeing747`, `AirbusA380`)**: These are concrete classes that represent different types of airplanes. They communicate with the mediator (`AirTrafficControl`) to coordinate their actions.
+4. **Concrete Colleagues (`Boeing747`, `AirbusA380`)**: These are concrete classes that represent different types of airplanes. They communicate with the mediator (`AirTrafficController`) to coordinate their actions.
 
 This way, you can design a system where the airplanes communicate with each other indirectly through a mediator object. The mediator ensures that the airplanes coordinate their actions safely and efficiently. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Mediator Design Pattern.
 
-<p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
-</p>
+```mermaid
+classDiagram
+    class Mediator {
+        <<interface>>
+        +isRunwayAvailable() boolean
+        +occupyRunway(Airplane airplane) void
+        +freeRunway(Airplane airplane) void
+    }
+    class Airplane {
+        <<interface>>
+        +land() void
+        +takeoff() void
+        +freeRunway() void
+        +getName() String
+    }
+    class AirTrafficController {
+        -boolean runwayAvailable
+        -Airplane airplaneOnRunway
+    }
+    Mediator <|.. AirTrafficController
+    Airplane <|.. AirbusA380
+    Airplane <|.. Boeing747
+    AirbusA380 --> Mediator
+    Boeing747 --> Mediator
+    AirTrafficController --> Airplane
+    MainClass ..> Mediator : uses
+    MainClass ..> Airplane : uses
+```
 
 ## 💡 Applicability
 

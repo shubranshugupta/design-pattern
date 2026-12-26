@@ -3,7 +3,7 @@
 The State Design Pattern is a behavioral design pattern that allows an object to change its behavior when its internal state changes. The object will appear to change its class. This pattern is used to define a set of states that an object can be in and allow the object to change its state at runtime. It is closely related to the concept of finite-state machines.
 
 <p align="center">
-    <img src="./image/state.png" height=300 weight=300 alt="State Design Pattern"></img>
+    <img src="./image/state.png" height=300 alt="State Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -12,17 +12,17 @@ Imagine you're developing a media player application. The player has different s
 
 ## 😀 Solution
 
-The State Design Pattern provides a solution to this problem. You can create an abstract `State` base class that declares a method for each action, and concrete state classes that implement these methods. The context class (Media Player) holds a reference to a state object that represents its current state, and delegates all state-related behavior to this object. When the state changes, the context object changes the state object to a different one. In the context of our media player application:
+The State Design Pattern provides a solution to this problem. You can create a `State` interface that declares a method for each action, and concrete state classes that implement these methods. The context class (Media Player) holds a reference to a state object that represents its current state, and delegates all state-related behavior to this object. When the state changes, the context object changes the state object to a different one. In the context of our media player application:
 
-1. **Abstract Class (`State`)**: This is an abstract class that declares methods for each action that the media player can perform. For example, `play()`, `pause()`, `stop()`. The concrete state classes will implement these methods.
-2. **Concrete Classes (`PlayingState`, `PausedState`, `StoppedState`)**: These are concrete classes that extend the `State` class and provide specific implementations for the actions. For example, the `PlayingState` class provides its own implementation of `play()`, `pause()`, and `stop()`.
+1. **State Interface (`State`)**: This is an interface that declares methods for each action that the media player can perform. For example, `play()`, `pause()`, `stop()`. The concrete state classes will implement these methods.
+2. **Concrete Classes (`PlayingState`, `PausedState`, `StoppedState`)**: These are concrete classes that implement the `State` interface and provide specific implementations for the actions. For example, the `PlayingState` class provides its own implementation of `play()`, `pause()`, and `stop()`.
 3. **Context (`MediaPlayer`)**: This class holds a reference to a state object that represents the current state of the media player. It delegates all state-related behavior to this object. When the state changes, the context object changes the state object to a different one.
 4. **Client (`MainClass`)**: This class uses the context object to interact with the media player. It calls the methods on the context object to perform actions like play, pause, stop.
 
 This way, you can define a set of states that the media player can be in and allow the media player to change its state at runtime. For example, you can create a `MediaPlayer` object and use it to play, pause, and stop media. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the State design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

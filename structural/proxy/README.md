@@ -3,7 +3,7 @@
 The Proxy Design Pattern is a structural design pattern that provides a surrogate or placeholder for another object to control access to it. It involves a class, called the proxy, which represents functionality of another class.
 
 <p align="center">
-    <img src="./image/proxy.png" height=300 weight=300 alt="Proxy Design Pattern"></img>
+    <img src="./image/proxy.png" height=300 alt="Proxy Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -19,10 +19,10 @@ The Proxy Design Pattern provides a surrogate or placeholder for another object 
 3. **Proxy (`EmployeeDAOProxy`)**: This is a class that implements the `EmployeeDAO` interface. It has a reference to the real object and controls access to it. It checks the user's permissions before allowing access to the real object.
 4. **Client (`MainClass`)**: This class uses the proxy class to access the real object. It can't access the real object directly, so it uses the proxy class to read and modify the data in the database.
 
-This way, you can restrict access to the real object by using a proxy class. The proxy class checks the user's permissions before allowing access to the real object. For example, you can create an `EmployeeProxy` object and use its `getData()` method to read the data from the database. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Proxy design pattern.
+This way, you can restrict access to the real object by using a proxy class. The proxy class checks the user's permissions before allowing access to the real object. For example, you can create an `EmployeeDAOProxy` object and use its `getAllEmployees()` method to read the data from the database. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Proxy design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

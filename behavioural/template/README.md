@@ -3,7 +3,7 @@
 The Template Method Design Pattern is a behavioral design pattern that defines the program skeleton of an algorithm in a method, called the template method, which defers some steps to subclasses. It lets subclasses redefine certain steps of an algorithm without changing the algorithm's structure.
 
 <p align="center">
-    <img src="./image/template.png" height=300 weight=300 alt="Template Method Design Pattern"></img>
+    <img src="./image/template.png" height=300 alt="Template Method Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -12,16 +12,16 @@ Imagine you're developing a cooking application. The application needs to guide 
 
 ## 😀 Solution
 
-The Template Method Design Pattern provides an elegant solution to this problem. You can create an abstract `Recipe` base class with a `cookRecipe()` template method that defines the skeleton of the cooking process. The steps of the process (`prepareIngredients()`, `cookIngredients()`, `serve()`) can be methods within the `Recipe` class. In the context of our cooking application:
+The Template Method Design Pattern provides an elegant solution to this problem. You can create an abstract `RecipeTemplate` base class with a `cook()` template method that defines the skeleton of the cooking process. The steps of the process (`prepareIngredients()`, `cookIngredients()`, `plate()`, `serve()`) can be methods within the `RecipeTemplate` class. In the context of our cooking application:
 
-1. **Abstract Class (`Recipe`)**: This is an abstract class that defines the `cookRecipe()` template method and the steps of the cooking process as methods. The `cookRecipe()` method calls the steps in the correct order to cook a recipe.
-2. **Concrete Classes (`PastaRecipe`, `PizzaRecipe`)**: These are concrete classes that extend the `Recipe` class and provide specific implementations for the steps of the cooking process. For example, the `PastaRecipe` class provides its own implementation of `prepareIngredients()`, `cookIngredients()`, and `serve()`.
-3. **Client (`MainClass`)**: This class uses the concrete classes to cook different recipes. It calls the `cookRecipe()` method on the concrete classes to cook a specific recipe.
+1. **Abstract Class (`RecipeTemplate`)**: This is an abstract class that defines the `cook()` template method and the steps of the cooking process as methods. The `cook()` method calls the steps in the correct order to cook a recipe.
+2. **Concrete Classes (`PastaRecipe`, `PizzaRecipe`)**: These are concrete classes that extend the `RecipeTemplate` class and provide specific implementations for the steps of the cooking process. For example, the `PastaRecipe` class provides its own implementation of `prepareIngredients()` and `cookIngredients()`, and inherits `plate()` and `serve()`.
+3. **Client (`MainClass`)**: This class uses the concrete classes to cook different recipes. It calls the `cook()` method on the concrete classes to cook a specific recipe.
 
-This way, you can define the structure of the cooking process in the `Recipe` class and allow different recipes to provide their own implementations for each step. For example, you can create a `PastaRecipe` object and use its `cookRecipe()` method to cook pasta. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Template Method design pattern.
+This way, you can define the structure of the cooking process in the `RecipeTemplate` class and allow different recipes to provide their own implementations for each step. For example, you can create a `PastaRecipe` object and use its `cook()` method to cook pasta. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Template Method design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

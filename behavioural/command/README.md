@@ -1,29 +1,57 @@
 # Command Design Pattern
 
-The Command Design Pattern is a behavioral design pattern that encapsulates a request as an object, thereby letting you parameterize clients with queues, requests, or operations. It allows you to decouple the sender and receiver of a request based on the type of request. This pattern involves a series of classes that are responsible for different types of requests. Each class in the chain has a reference to the next class in the chain. If one object cannot handle the request, it passes it to the next object in the chain.
+The Command Design Pattern is a behavioral design pattern that encapsulates a request as an object, thereby letting you parameterize clients with queues, requests, or operations. It allows you to decouple the sender and receiver of a request based on the type of request. Because each request is an object, it can be stored in a history and undone later.
 
 <p align="center">
-    <img src="./image/command.png" height=300 weight=300 alt="Command Design Pattern"></img>
+    <img src="./image/command.png" height=300 alt="Command Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
 
-Imagine you're developing a text editor. The editor needs to provide multi-level undo/redo functionality. Each operation performed on the text (like insert, delete, replace) can be undone or redone. How can you implement this in a way that allows adding new types of operations easily and ensures that the undo/redo operations always result in a consistent state of the document?
+Imagine you're developing a text editor. The editor needs to provide multi-level undo functionality. Each operation performed on the text (like insert, delete, replace) can be undone. How can you implement this in a way that allows adding new types of operations easily and ensures that undo always results in a consistent state of the document?
 
 ## 😀 Solution
 
-The Command Design Pattern provides a solution to this problem. You can create a `Command` interface that declares methods for executing an operation and undoing it. Each operation is implemented as a separate `Command` class such as `InsertCommand`, `DeleteCommand`, `ReplaceCommand`, etc. Each `Command` class knows how to execute its operation and undo it. The text editor has an `Editor` class that keeps track of the document state and executes commands. When an operation is performed, a command object representing the operation is created and executed, and then added to the history. When the user undoes an operation, the editor takes the most recent command from the history and calls its undo method. For redo, the editor can keep a separate stack of undone commands, and re-execute them when the user performs a redo operation. This way, each operation can be easily undone or redone, and you can add new types of operations by creating new `Command` classes. The state of the document remains consistent, as each `Command` knows exactly how to undo its operation. In the context of our text editor:
+The Command Design Pattern provides a solution to this problem. You can create an abstract `Command` class that declares a method for executing an operation and provides a way to undo it. Each operation is implemented as a separate `Command` class such as `InsertCommand`, `DeleteCommand`, `ReplaceCommand`, `ClearCommand`, etc. Each command saves a backup of the text before it executes, so that it can be undone. The text editor has an `Editor` class that keeps track of the document state and executes commands. When an operation is performed, a command object representing the operation is created and executed, and then added to the history. When the user undoes an operation, the editor takes the most recent command from the history and calls its undo method. This way, each operation can be easily undone, and you can add new types of operations by creating new `Command` classes. The state of the document remains consistent, as undoing a `Command` restores the text from before it was executed. In the context of our text editor:
 
-1. **Command Interface**: This is an interface that declares methods for executing an operation and undoing it. The concrete command classes will implement this interface.
-2. **Concrete Commands (`InsertCommand`, `DeleteCommand`, `ReplaceCommand`)**: These are concrete classes that implement the `Command` interface and provide specific implementations for executing and undoing operations. For example, the `InsertCommand` class provides its own implementation of the `execute()` and `undo()` methods.
-3. **Receiver (`Editor`)**: This class keeps track of the document state and executes commands. It creates command objects representing operations and executes them. It also keeps track of the command history and undone commands.
-4. **Client (`MainClass`)**: This class uses the receiver object to interact with the command objects. It creates command objects and executes them to perform operations on the document.
+1. **Abstract Command (`Command`)**: This is an abstract class that declares the `execute()` method and implements `backup()` and `undo()`. The concrete command classes extend this class.
+2. **Concrete Commands (`InsertCommand`, `DeleteCommand`, `ReplaceCommand`, `ClearCommand`)**: These are concrete classes that extend the `Command` class. Each one provides its own implementation of the `execute()` method and inherits `undo()`.
+3. **Receiver (`Editor`)**: This class keeps track of the document state and executes commands. It creates command objects representing operations and executes them. It also keeps track of the command history.
+4. **Client (`MainClass`)**: This class creates the `Editor` and starts it. The editor then creates and executes commands when the user clicks its buttons.
 
-This way, you can define a series of commands that represent different types of operations and execute them to perform operations on the document. You can easily undo or redo operations by executing the undo or redo methods on the command objects. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Command Design Pattern.
+This way, you can define a series of commands that represent different types of operations and execute them to perform operations on the document. You can easily undo operations by calling the `undo()` method on the command objects. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Command Design Pattern.
 
-<p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
-</p>
+```mermaid
+classDiagram
+    class Command {
+        <<abstract>>
+        #Editor editor
+        -String backup
+        +backup() void
+        +execute()* boolean
+        +undo() void
+    }
+    class CommandHistory {
+        -Stack~Command~ history
+        +push(Command c) void
+        +pop() Command
+        +isEmpty() boolean
+    }
+    class Editor {
+        +JTextArea textArea
+        -CommandHistory history
+        +init() void
+    }
+    Command <|-- InsertCommand
+    Command <|-- DeleteCommand
+    Command <|-- ReplaceCommand
+    Command <|-- ClearCommand
+    Command --> Editor
+    Editor --> CommandHistory
+    CommandHistory o-- Command
+    Editor ..> Command : creates
+    MainClass ..> Editor : uses
+```
 
 ## 💡 Applicability
 

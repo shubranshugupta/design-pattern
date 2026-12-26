@@ -3,7 +3,7 @@
 The Observer Design Pattern is a behavioral design pattern that allows an object (known as the subject) to notify other objects (known as observers) about changes in its state. The subject maintains a list of observers and notifies them by calling their methods when its state changes. This pattern is useful when the state of one object should automatically affect the state of other objects, without making the objects tightly coupled.
 
 <p align="center">
-    <img src="./image/observer.png" height=300 weight=300 alt="Observer Design Pattern"></img>
+    <img src="./image/observer.png" height=300 alt="Observer Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -15,13 +15,13 @@ Imagine you're developing a weather monitoring system. The system includes a wea
 The Observer Design Pattern provides a solution to this problem. You can create a `WeatherStation` class that acts as the subject. The `WeatherStation` maintains a list of observers (the display elements) and notifies them when its measurements change. For example, when the `WeatherStation` measures a new temperature, it notifies all the observers, which then update their display. This way, the display elements are decoupled from each other, and the `WeatherStation` can ensure that they are updated automatically and consistently. In the context of our weather monitoring system:
 
 1. **Subject (`WeatherStation`)**: This class acts as the subject. It maintains a list of observers and notifies them when its measurements change.
-2. **Observer (`DisplayElement`)**: This class represents the display elements in the system. It updates its display when it is notified by the subject (`WeatherStation`).
-3. **Client (`MainClass`)**: This class uses the subject and observer objects to create a weather monitoring system. It creates a `WeatherStation` object and `DisplayElement` objects, and registers the `DisplayElement` objects as observers of the `WeatherStation`.
+2. **Observer (`Observer`)**: This interface represents the display elements in the system. The concrete observers (`AccuWeather`, `NOAAWeather`) update their display when they are notified by the subject (`WeatherStation`).
+3. **Client (`MainClass`)**: This class uses the subject and observer objects to create a weather monitoring system. It creates a `WeatherStation` object and `AccuWeather` and `NOAAWeather` objects, and registers them as observers of the `WeatherStation`.
 
 This way, you can design a system where the subject notifies the observers about changes in its state. The observers update their display automatically and consistently. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Observer Design Pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

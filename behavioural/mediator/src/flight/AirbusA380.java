@@ -16,7 +16,7 @@ public class AirbusA380 implements Airplane {
         if (!mediator.isRunwayAvailable()) {
             System.out.println("AirbusA380 is waiting to land");
         }
-        mediator.ocupiedRunway(this);
+        mediator.occupyRunway(this);
     }
 
     @Override
@@ -24,7 +24,7 @@ public class AirbusA380 implements Airplane {
         if (!mediator.isRunwayAvailable()) {
             System.out.println("AirbusA380 is waiting to take off");
         }
-        mediator.ocupiedRunway(this);
+        mediator.occupyRunway(this);
     }
 
     @Override

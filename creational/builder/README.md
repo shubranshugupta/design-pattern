@@ -3,19 +3,19 @@
 The Builder design pattern is a creational pattern that separates the construction of a complex object from its representation, allowing the same construction process to create different representations. This pattern is useful when the construction process is complex and involves multiple steps, or when the object creation logic needs to be isolated from the object's main class.
 
 <p align="center">
-    <img src="./image/builder.png" height=300 weight=300 alt="Factory Method Design Pattern"></img>
+    <img src="./image/builder.png" height=300 alt="Builder Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
 
-Consider a scenario where you're developing a user registration system for a website. The User object in this system has many fields, some of which are required (like username and password), while others are optional (like email, phone, address, age, gender, etc.). Creating a User object involves multiple steps and the order of steps doesn't matter. Also, the variety of User objects that can be created is vast, depending on the combination of fields chosen. If we were to create a User class with a constructor that accepts all possible fields, it would become messy and hard to manage, especially when some fields are optional. Also, it would be difficult to control the order in which the fields are set.
+Consider a scenario where you're developing a user registration system for a website. The User object in this system has many fields, some of which are required (like username and password), while others are optional (like email, address, age, gender, etc.). Creating a User object involves multiple steps and the order of steps doesn't matter. Also, the variety of User objects that can be created is vast, depending on the combination of fields chosen. If we were to create a User class with a constructor that accepts all possible fields, it would become messy and hard to manage, especially when some fields are optional. Also, it would be difficult to control the order in which the fields are set.
 
 ## 😀 Solution
 
-The Builder Design Pattern can provide a solution to this problem. We can create a `UserBuilder` class that provides a step-by-step way to define a `User`. This class would have methods like `setUsername()`, `setPassword()`, `setEmail()`, `setPhone()`, `setAddress()`, `setAge()`, `setGender()`, etc. The `User` class would then have a constructor that accepts a `UserBuilder` object. The `UserBuilder` object would be used to construct the `User` object. This way, the construction of a User is separated from its representation, and the same construction process can create different representations of a User. This makes the code more flexible and easier to read and maintain. It also allows for the creation of complex User objects in a controlled, step-by-step manner. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Builder design pattern.
+The Builder Design Pattern can provide a solution to this problem. We can create a `UserBuilder` class that provides a step-by-step way to define a `User`. This class would have methods like `setUsername()`, `setPassword()`, `setEmail()`, `setUserType()`, `setAddress()`, `setAge()`, `setGender()`, etc. The `User` class would then have a constructor that accepts a `UserBuilder` object. The `UserBuilder` object would be used to construct the `User` object. This way, the construction of a User is separated from its representation, and the same construction process can create different representations of a User. This makes the code more flexible and easier to read and maintain. It also allows for the creation of complex User objects in a controlled, step-by-step manner. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Builder design pattern.
 
 <p align="center">
-    <img src="./image/uml_class_diagram.jpg" height=300 weight=500 alt="uml diagram"></img>
+    <img src="./image/uml_class_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

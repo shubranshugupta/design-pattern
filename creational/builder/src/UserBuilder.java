@@ -5,7 +5,7 @@ public class UserBuilder {
     String password;
     Address address;
     int age;
-    char gender;
+    char gender = 'U';
 
     public UserBuilder setUserType(UserType userType) {
         this.userType = userType;

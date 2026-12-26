@@ -1,6 +1,8 @@
 package data;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
+import java.nio.file.Files;
 
 public class FileSource implements DataSource {
     private String filename;
@@ -14,7 +16,7 @@ public class FileSource implements DataSource {
         File file = new File(filename);
         // write data to file
         try (OutputStream os = new FileOutputStream(file)) {
-            os.write(data.getBytes(), 0, data.length());
+            os.write(data.getBytes(StandardCharsets.UTF_8));
         } catch (IOException e) {
             e.printStackTrace();
         }
@@ -24,10 +26,8 @@ public class FileSource implements DataSource {
     public String readData() {
         File file = new File(filename);
         // read data from file
-        try (InputStream is = new FileInputStream(file)) {
-            byte[] data = new byte[(int) file.length()];
-            is.read(data);
-            return new String(data);
+        try {
+            return new String(Files.readAllBytes(file.toPath()), StandardCharsets.UTF_8);
         } catch (IOException e) {
             return null;
         }

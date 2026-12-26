@@ -1,5 +1,7 @@
 package command;
 
+import java.util.regex.Pattern;
+
 import editor.Editor;
 
 public class DeleteCommand extends Command {
@@ -14,7 +16,7 @@ public class DeleteCommand extends Command {
     public boolean execute() {
         backup();
         editor.textArea.setText(editor.textArea.getText()
-                .replaceAll("(?<!\\S)" + word + "(?!\\S)", ""));
+                .replaceAll("(?<!\\S)" + Pattern.quote(word) + "(?!\\S)", ""));
         return true;
     }
 }

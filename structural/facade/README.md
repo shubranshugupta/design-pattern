@@ -3,7 +3,7 @@
 The Facade Design Pattern is a structural design pattern that provides a simplified interface to a library, a framework, or any other complex set of classes. It hides the complexities of the larger system and provides a simpler interface to the client.
 
 <p align="center">
-    <img src="./image/facade.png" height=300 weight=300 alt="Facade Design Pattern"></img>
+    <img src="./image/facade.png" height=300 alt="Facade Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -16,12 +16,12 @@ The Facade Design Pattern provides an elegant solution to this problem. You can 
 
 1. **Facade (`ECommerceFacade`)**: This is a class that provides a simple interface to the complex subsystems. It encapsulates the interactions with the subsystems and provides simple methods to the client.
 2. **Subsystem Classes (`Inventory`, `Payment`, `Shipping`)**: These are the complex subsystems that the facade interacts with. They have their own interfaces and implementations.
-3. **Client (`Client`)**: This class uses the facade class to interact with the subsystems. It doesn't need to know the details of the subsystems and can use the simple methods provided by the facade.
+3. **Client (`MainClass`)**: This class uses the facade class to interact with the subsystems. It doesn't need to know the details of the subsystems and can use the simple methods provided by the facade.
 
-This way, you can simplify the interaction with complex subsystems by providing a simple interface to the client. For example, you can create an `ECommerceFacade` object and use its `purchaseProduct()` method to handle the entire purchase process, including inventory management, payment processing, and shipping. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Facade design pattern.
+This way, you can simplify the interaction with complex subsystems by providing a simple interface to the client. For example, you can create an `ECommerceFacade` object and use its `buyProduct()` method to handle the entire purchase process, including inventory management, payment processing, and shipping. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Facade design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

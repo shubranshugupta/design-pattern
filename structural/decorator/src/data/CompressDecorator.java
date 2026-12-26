@@ -1,7 +1,9 @@
 package data;
 
 import java.io.*;
+import java.nio.charset.StandardCharsets;
 import java.util.*;
+import java.util.zip.Deflater;
 import java.util.zip.DeflaterOutputStream;
 import java.util.zip.InflaterInputStream;
 
@@ -31,16 +33,19 @@ public class CompressDecorator extends DataSourceDecorator {
     }
 
     private String compress(String stringData) {
-        byte[] data = stringData.getBytes();
+        byte[] data = stringData.getBytes(StandardCharsets.UTF_8);
+        Deflater deflater = new Deflater(compressionLevel);
         try {
             ByteArrayOutputStream bout = new ByteArrayOutputStream(512);
-            DeflaterOutputStream dos = new DeflaterOutputStream(bout);
+            DeflaterOutputStream dos = new DeflaterOutputStream(bout, deflater);
             dos.write(data);
             dos.close();
             bout.close();
             return Base64.getEncoder().encodeToString(bout.toByteArray());
         } catch (IOException ex) {
             return null;
+        } finally {
+            deflater.end();
         }
     }
 
@@ -57,7 +62,7 @@ public class CompressDecorator extends DataSourceDecorator {
             in.close();
             iin.close();
             bout.close();
-            return new String(bout.toByteArray());
+            return new String(bout.toByteArray(), StandardCharsets.UTF_8);
         } catch (IOException ex) {
             return null;
         }

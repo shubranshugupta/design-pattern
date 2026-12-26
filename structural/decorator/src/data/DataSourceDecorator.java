@@ -1,6 +1,6 @@
 package data;
 
-public class DataSourceDecorator implements DataSource {
+public abstract class DataSourceDecorator implements DataSource {
     private DataSource wrappee;
 
     public DataSourceDecorator(DataSource source) {

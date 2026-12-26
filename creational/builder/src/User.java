@@ -23,9 +23,8 @@ public class User {
                 "userType='" + userType + "'" +
                 ", username='" + username + "'" +
                 ", email='" + email + "'" +
-                ", password='" + password + "'" +
-                ", address=" + address.toString() +
-                ", age=" + age + "'" +
+                ", address=" + address +
+                ", age=" + age +
                 ", gender=" + gender + "}";
     }
 }

@@ -1,5 +1,6 @@
 package editor;
 
+import command.ClearCommand;
 import command.Command;
 import command.CommandHistory;
 import command.DeleteCommand;
@@ -28,7 +29,6 @@ public class Editor {
         frame.setDefaultCloseOperation(JFrame.EXIT_ON_CLOSE);
         frame.setSize(800, 600);
         frame.setContentPane(contentPanel);
-        frame.setVisible(true);
 
         contentPanel.setLayout(new BoxLayout(contentPanel, BoxLayout.Y_AXIS));
 
@@ -59,7 +59,7 @@ public class Editor {
         clearButton.addActionListener(new ActionListener() {
             @Override
             public void actionPerformed(ActionEvent e) {
-                textArea.setText("");
+                executeCommand(new ClearCommand(Editor.this));
             }
         });
         buttonPanel.add(clearButton);
@@ -173,6 +173,9 @@ public class Editor {
         });
         inputPanel.add(okButton);
         contentPanel.add(inputPanel);
+
+        // Show the window only after all components are added
+        frame.setVisible(true);
     }
 
     private void executeCommand(Command command) {

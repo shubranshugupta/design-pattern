@@ -3,7 +3,7 @@
 The Decorator Design Pattern is a structural design pattern that allows you to add new behaviors to objects dynamically by placing these objects inside special wrapper objects. Using decorators, you can stack behaviors dynamically at runtime.
 
 <p align="center">
-    <img src="./image/decorator.png" height=300 weight=300 alt="Decorator Design Pattern"></img>
+    <img src="./image/decorator.png" height=300 alt="Decorator Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -14,16 +14,16 @@ Imagine you are reading and writing data to a file. You have a `File` class that
 
 The solution is to use the Decorator Design Pattern. The Decorator Design Pattern allows you to add new behaviors to objects dynamically by placing these objects inside special wrapper objects. Using decorators, you can stack behaviors dynamically at runtime. In the context of our file system:
 
-1. **Component (`File`)**: This is a base class that defines the common interface for the concrete components and decorators. It would declare methods like `read()`, `write()`, etc.
-2. **Concrete Component (`SimpleFile`)**: This class represents the concrete components that provide basic functionality. It implements all `File` operations.
-3. **Decorator (`FileDecorator`)**: This is an abstract class that defines the common interface for all decorators. It has a reference to the `File` component and implements the same interface as the `File` component.
-4. **Concrete Decorators (`EncryptionDecorator`, `CompressionDecorator`)**: These classes represent the concrete decorators that add new behaviors to the components. They implement the same interface as the `File` component and add new functionalities to the component.
-5. **Client (`Client`)**: This class creates the concrete components and decorators and stacks them together to add new behaviors to the components.
+1. **Component (`DataSource`)**: This is an interface that is common to the concrete components and decorators. It declares the methods `readData()` and `writeData()`.
+2. **Concrete Component (`FileSource`)**: This class represents the concrete components that provide basic functionality. It implements all `DataSource` operations.
+3. **Decorator (`DataSourceDecorator`)**: This is an abstract class that defines the common interface for all decorators. It has a reference to the `DataSource` component and implements the same interface as the `DataSource` component.
+4. **Concrete Decorators (`EncryptionDecorator`, `CompressDecorator`)**: These classes represent the concrete decorators that add new behaviors to the components. They implement the same interface as the `DataSource` component and add new functionalities to the component.
+5. **Client (`MainClass`)**: This class creates the concrete components and decorators and stacks them together to add new behaviors to the components.
 
-This way, you can add new behaviors to objects dynamically without modifying the objects themselves. For example, you can create a `SimpleFile` object and then wrap it with an `EncryptionDecorator` and a `CompressionDecorator` to add encryption and compression functionalities to the file. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Decorator design pattern.
+This way, you can add new behaviors to objects dynamically without modifying the objects themselves. For example, you can create a `FileSource` object and then wrap it with an `EncryptionDecorator` and a `CompressDecorator` to add encryption and compression functionalities to the file. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Decorator design pattern.
 
 <p align="center">
-    <img src="./image/uml_diagram.jpg" height=300 weight=300 alt="uml diagram"></img>
+    <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
 ## 💡 Applicability

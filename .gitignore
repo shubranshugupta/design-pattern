@@ -28,6 +28,7 @@ build/
 
 # temp
 *.txt
+structural/facade/**/inventory.csv
 
 # bin
 bin/

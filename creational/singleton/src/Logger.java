@@ -1,7 +1,9 @@
 import java.io.Serializable;
 
 public class Logger implements Serializable, Cloneable {
-    private static Logger logger;
+    private static final long serialVersionUID = 1L;
+
+    private static volatile Logger logger;
 
     private Logger() {
         if (logger != null) {
@@ -22,10 +24,6 @@ public class Logger implements Serializable, Cloneable {
 
     public void log(String message) {
         System.out.println("Logging: " + message);
-    }
-
-    public void close() {
-        logger = null;
     }
 
     protected Object readResolve() {

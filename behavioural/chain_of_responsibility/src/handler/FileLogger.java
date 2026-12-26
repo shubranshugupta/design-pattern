@@ -20,8 +20,8 @@ public class FileLogger implements Handler {
     public void handleRequest(Message msg) {
         if (msg.getLevel() == Level.INFO) {
             System.out.println("Writing to file: " + msg);
-            try (FileWriter writer = new FileWriter(file)) {
-                writer.write(msg.toString());
+            try (FileWriter writer = new FileWriter(file, true)) {
+                writer.write(msg + System.lineSeparator());
             } catch (IOException e) {
                 e.printStackTrace();
             }

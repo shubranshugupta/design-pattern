@@ -3,7 +3,7 @@
 The Singleton pattern is a part of the Creational Design Patterns. This pattern restricts the instantiation of a class and ensures that only one instance of the class exists in the Java Virtual Machine. The singleton class must provide a global access point to get the instance of the class.
 
 <p align="center">
-    <img src="./image/singleton.png" height=300 weight=300 alt="Singleton Design Pattern"></img>
+    <img src="./image/singleton.png" height=300 alt="Singleton Design Pattern"></img>
 </p>
 
 ## ☹️ Problem
@@ -14,9 +14,26 @@ Consider a scenario where you're developing a logging system for a large applica
 
 The Singleton Design Pattern can provide a solution to this problem. We can create a Logger class that is a singleton, ensuring that only one instance of the Logger class exists in the application. This singleton Logger class would provide a global access point for logging, and all parts of the application would use this single Logger instance to write logs. This way, we can ensure that all logs are written to the same file in a coordinated manner, and we can avoid the resource overhead of creating multiple Logger instances. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Singleton design pattern.
 
-<p align="center">
-    <img src="./image/uml_class_diagram.jpg" height=300 weight=500 alt="uml diagram"></img>
-</p>
+```mermaid
+classDiagram
+    class Logger {
+        -Logger logger$
+        -Logger()
+        +getInstance()$ Logger
+        +log(String message) void
+        #readResolve() Object
+        #clone() Logger
+    }
+    class Serializable {
+        <<interface>>
+    }
+    class Cloneable {
+        <<interface>>
+    }
+    Serializable <|.. Logger
+    Cloneable <|.. Logger
+    MainClass ..> Logger : uses
+```
 
 ## 💡 Applicability
 
@@ -62,7 +79,7 @@ To implement the Singleton Design Pattern, we can follow these steps:
 
 The Singleton Design Pattern can be broken in several ways. Some of the common ways to break the Singleton pattern are:
 
-1. **Reflection**: By using reflection, it is possible to access the private constructor of a singleton class and create multiple instances of the class. To prevent this, you can throw an exception in the private constructor if an instance already exists.
+1. **Reflection**: By using reflection, it is possible to access the private constructor of a singleton class and create multiple instances of the class. To prevent this, you can throw an exception in the private constructor if an instance already exists. With lazy initialization this check only helps after `getInstance()` has been called; an `enum` singleton is fully protected against reflection.
 
     ```java
     //problematic code
@@ -77,7 +94,7 @@ The Singleton Design Pattern can be broken in several ways. Some of the common w
     }
     ```
 
-2. **Serialization**: When a singleton class is serialized and then deserialized, it creates a new instance of the class. To prevent
+2. **Serialization**: When a singleton class is serialized and then deserialized, it creates a new instance of the class. To prevent this, you can implement the `readResolve()` method and return the existing instance from it.
 
    ```java
     //problematic code
@@ -106,19 +123,21 @@ The Singleton Design Pattern can be broken in several ways. Some of the common w
     }
     ```
 
-4. **Multiple Classloaders**: If a singleton class is loaded by multiple classloaders, it can create multiple instances of the class. To prevent this, you can use a static block to initialize the singleton instance.
+4. **Multiple Classloaders**: Static fields belong to a class as loaded by one particular classloader. If a singleton class is loaded by multiple classloaders, each of them gets its own instance, and no code inside the singleton class can prevent this. To avoid it, make sure that the class is loaded only once, by a parent classloader that the other classloaders share and delegate to.
 
     ```java
-    //problematic code
+    //problematic code: each classloader loads its own copy of the class
     ClassLoader classLoader1 = new CustomClassLoader();
     ClassLoader classLoader2 = new CustomClassLoader();
     Class<?> clazz1 = classLoader1.loadClass("Singleton");
     Class<?> clazz2 = classLoader2.loadClass("Singleton");
-    Singleton instance1 = (Singleton) clazz1.newInstance();
-    Singleton instance2 = (Singleton) clazz2.newInstance();
+    Object instance1 = clazz1.getMethod("getInstance").invoke(null);
+    Object instance2 = clazz2.getMethod("getInstance").invoke(null);
 
-    //solution
-    private static final Singleton instance = new Singleton();
+    //solution: both classloaders delegate to the same parent, which loads the class once
+    ClassLoader parent = Singleton.class.getClassLoader();
+    ClassLoader classLoader1 = new URLClassLoader(urls, parent);
+    ClassLoader classLoader2 = new URLClassLoader(urls, parent);
     ```
 
 ## Problems in Multithreading

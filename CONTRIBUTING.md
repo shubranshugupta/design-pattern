@@ -21,7 +21,7 @@ Each design pattern directory contains a `README.md` file that explains the desi
 2. **Image**: An image or diagram that illustrates the design pattern.
 3. **Problem**: A description of the problem the design pattern solves.
 4. **Solution**: An explanation of how the design pattern solves the problem.
-5. **UML Class Diagram**: A UML class diagram of the design pattern.
+5. **UML Class Diagram**: A UML class diagram of the design pattern, as an image or a Mermaid diagram.
 6. **Applicability**: When to use the design pattern.
 7. **How to Implement**: Steps to implement the design pattern.
 8. **Pros and Cons**: The advantages and disadvantages of the design pattern.
@@ -30,7 +30,7 @@ Each type of design pattern (creational, structural, behavioural) has its own `R
 
 ## Pull Requests
 
-Before submitting a pull request, please ensure that your code follows the project's coding style and all tests pass. Include a description of what your changes do and how they improve the project.
+Before submitting a pull request, please ensure that your code follows the project's coding style and that the example compiles and runs. Include a description of what your changes do and how they improve the project.
 
 ## Issues
 
