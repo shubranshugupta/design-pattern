@@ -22,6 +22,23 @@ Design patterns offer several benefits to software developers and organizations:
 8. **Flexibility**: Design patterns make software architectures more flexible and adaptable to changing requirements, enabling developers to evolve their designs over time.
 9. **Innovation**: Design patterns encourage innovation by providing a foundation for developers to build upon and extend existing solutions in creative ways.
 
+## Design Principles
+
+Design principles are general guidelines for writing clean and maintainable code. Design patterns are proven solutions that often apply these principles. The most common ones are:
+
+1. **SOLID**: Five principles of object-oriented design that make code easier to understand, extend, and test.
+    - **Single Responsibility Principle (SRP)**: A class should have only one reason to change. For example, a class that builds a report should not also save it to a file.
+    - **Open/Closed Principle (OCP)**: Classes should be open for extension but closed for modification. For example, in the [Strategy](./behavioural/strategy) pattern, you add a new algorithm by creating a new class, without changing the existing ones.
+    - **Liskov Substitution Principle (LSP)**: Objects of a subclass should be able to replace objects of the parent class without breaking the program. For example, if `Bird` has a `fly()` method, a `Penguin` subclass that throws an exception from it breaks this principle.
+    - **Interface Segregation Principle (ISP)**: A class should not be forced to implement methods it does not use. For example, separate `Printer` and `Scanner` interfaces are better than one large `Machine` interface.
+    - **Dependency Inversion Principle (DIP)**: High-level classes should depend on abstractions, not on concrete classes. For example, a service should depend on a `Database` interface instead of a `MySQLDatabase` class.
+
+2. **DRY (Don't Repeat Yourself)**: Each piece of knowledge or logic should exist in only one place. If the same tax calculation is copied into three classes, every change must be made three times, and missing one causes a bug. Move it into one shared method instead. Avoid merging code that only looks similar but changes for different reasons.
+
+3. **KISS (Keep It Simple, Stupid)**: Prefer the simplest solution that solves the problem. Simple code is easier to read, test, and debug. For example, don't use a design pattern where a short `if` statement is enough.
+
+4. **YAGNI (You Aren't Gonna Need It)**: Don't add functionality until it is actually needed. For example, don't build support for multiple databases when the application uses only one. Unused code still has to be tested and maintained.
+
 ## Types of Design Patterns
 
 Design patterns can be categorized into three main types:
