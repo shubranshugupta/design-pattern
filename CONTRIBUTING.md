@@ -12,6 +12,24 @@ The project is structured as follows:
     - `README.md`: A detailed explanation of the design pattern, including the problem it solves, the solution it provides, its applicability, how to implement it, and its pros and cons.
     - `src/`: The source code for the design pattern, including all classes and interfaces.
     - `image/`: Any images or diagrams related to the design pattern.
+4. The `que` directory contains low-level design (LLD) questions and their solutions. Each question has its own subdirectory.
+
+## Adding a Design Pattern
+
+1. Create a directory for the pattern inside `creational`, `structural`, or `behavioural`. Use lowercase names with underscores, such as `factory_method`.
+2. Add the source code in `src/`, with a `MainClass.java` that demonstrates the pattern.
+3. Add the images in `image/`.
+4. Add a `README.md` with the sections listed in [README Files](#readme-files).
+5. Add the pattern to the `README.md` file of its category.
+
+## Adding a Design Question
+
+1. Create a directory for the question inside `que`. Use lowercase names with underscores, such as `parking_lot`.
+2. Add the problem statement as a separate Markdown file, including the requirements.
+3. Add the solution in `src/`, with a `MainClass.java` that demonstrates it.
+4. Add the class diagram in `img/`.
+5. Add a `README.md` that explains the solution, including its features, class diagram, main classes, how to run it, and its trade-offs.
+6. Add the question to [que/README.md](./que/README.md) with a short description and a link.
 
 ## README Files
 
@@ -27,6 +45,23 @@ Each design pattern directory contains a `README.md` file that explains the desi
 8. **Pros and Cons**: The advantages and disadvantages of the design pattern.
 
 Each type of design pattern (creational, structural, behavioural) has its own `README.md` file that lists the design patterns in that category. This file should include links to the individual design pattern directories.
+
+## Code Guidelines
+
+- Write the examples in Java, and make sure they work with JDK 8 or later.
+- Keep each example small and focused on the pattern or question it explains.
+- Use clear class and method names, and group related classes into packages.
+- Follow the [design principles](./README.md#design-principles) and [best practices](./README.md#best-practices) in the main README.
+- Do not commit compiled files or generated output.
+
+To check that an example compiles and runs, use these commands from its `src` directory:
+
+```shell
+javac -d ../bin MainClass.java
+java -cp ../bin MainClass
+```
+
+With JDK 8, create the `bin` directory first if it does not exist.
 
 ## Pull Requests
 
