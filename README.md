@@ -32,6 +32,10 @@ Design patterns can be categorized into three main types:
 
 3. [**Behavioral Patterns**](./behavioural): These patterns focus on the interaction between objects, defining communication patterns and responsibilities. Examples include Observer, State, and Command patterns.
 
+## Design Questions and Solutions
+
+[**Design Questions**](./que): These questions focus on low-level design (LLD) problems, applying design principles and patterns to build complete solutions in Java. Each question has its own folder with the problem statement and its solution.
+
 ## Usage
 
 To effectively use design patterns, it's important to understand their purpose and when to apply them. Each pattern has its own use cases and benefits, so it's crucial to choose the right pattern for the specific problem you're trying to solve.
