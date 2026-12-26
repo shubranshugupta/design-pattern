@@ -57,6 +57,20 @@ Design patterns can be categorized into three main types:
 
 To effectively use design patterns, it's important to understand their purpose and when to apply them. Each pattern has its own use cases and benefits, so it's crucial to choose the right pattern for the specific problem you're trying to solve.
 
+## Best Practices
+
+Follow these practices to get the most out of design patterns:
+
+1. **Start with the problem**: Understand the problem first, then look for a pattern that fits it. Don't pick a pattern and search for a place to use it.
+2. **Avoid overengineering**: Every pattern adds classes and indirection. Use one only when its benefits are worth the extra complexity.
+3. **Refactor towards patterns**: Start with simple code and introduce a pattern when a real need appears, such as repeated conditionals or duplicated logic.
+4. **Prefer composition over inheritance**: Combining small objects is usually more flexible than building deep class hierarchies.
+5. **Program to an interface**: Depend on interfaces instead of concrete classes, so implementations can be replaced easily.
+6. **Encapsulate what varies**: Separate the parts of the code that change often from the parts that stay the same.
+7. **Use clear names**: Include the pattern name in a class name when it helps the reader, such as `CarStrategy` or `ShapeFactory`.
+8. **Know the trade-offs**: Read the pros and cons of a pattern before using it, and compare it with similar patterns.
+9. **Write tests**: Test each class on its own, so you can change or replace it with confidence.
+
 ## Running the Examples
 
 You need a Java Development Kit (JDK) 8 or later. Each pattern is a standalone example with a `MainClass` in its `src` directory. Compile and run it from that directory, for example:
