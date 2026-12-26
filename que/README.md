@@ -4,4 +4,4 @@ This folder contains low-level design (LLD) questions and their solutions in Jav
 
 ## Questions
 
-1. [**Document Editor (Mini Google Docs)**](./google%20doc): Design a simple document editor where users can add text, images, new lines, and tabs to a document, render it, and save it.
+1. [**Document Editor (Mini Google Docs)**](./google_doc): Design a simple document editor where users can add text, images, new lines, and tabs to a document, render it, and save it.
