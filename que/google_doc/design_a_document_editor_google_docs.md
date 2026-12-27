@@ -1,78 +1,187 @@
 # LLD Mock Interview: Design a Document Editor (Mini Google Docs)
 
+* **Difficulty:** Easy to Medium
+* **Target Time:** 60 minutes
+* **Focus Areas:** OOP modeling, class relationships, SOLID principles, extensibility, clean code
 * **Reference:** *Build Google Docs | A Real-World LLD Project | Document Editor LLD* (Coder Army – Lecture 7)
-* **Target Time:** 45–60 Minutes
-* **Focus Areas:** OOP Modeling, Class Relationships (Composition vs. Inheritance), SOLID Principles, Extensibility, and Clean Code
+
+> **How to use this file:** If you are practising, read only **Part A** and attempt the problem first. **Part B** is for the interviewer and gives away parts of the solution.
 
 ---
 
-## 1. The Main Interview Prompt
+# Part A: For the Candidate
 
-> **Interviewer:**
-> "Design the Low-Level Design (LLD) of a **Document Editor** (similar to a simplified Google Docs). Users should be able to create a document, add different types of content elements such as text and images, render/display the document, and save it to persistent storage.
->
-> Your design should be clean, modular, and easy to extend when new content types or storage mechanisms are introduced in the future. Let's start by clarifying requirements, identifying core entities, drawing a class diagram, and then writing the core classes."
+## 1. Problem Statement
+
+Design and implement the core classes of a simple **document editor**, similar to a very small Google Docs.
+
+A user builds a document by adding pieces of content one after another. The editor can show the finished document as text and save it so that it is not lost when the program ends.
+
+The product is at an early stage. The team expects to add **new kinds of content** and **new places to save documents** regularly, so your design should make both easy.
+
+## 2. Functional Requirements
+
+1. **Add content.** A user can add these to the end of a document:
+   * Text
+   * An image, given its file path
+   * A new line
+   * A tab space
+2. **Render.** The editor returns the whole document as a single string, with content in the order it was added.
+3. **Save.** The editor saves the rendered document. Support a local file now. A database will follow, and a stub that prints a message is enough for it.
+
+### Rendering rules
+
+| Content | Rendered as |
+|---|---|
+| Text | The text itself, unchanged |
+| Image | `![Image](<path>)` |
+| New line | A line break |
+| Tab space | A tab character |
+
+## 3. Design Constraints
+
+* Adding a new kind of content, such as a video or table, must not require changes to existing classes.
+* Adding a new storage option, such as cloud storage, must not require changes to existing classes. Only the client code that selects it may change.
+* Do not use `if-else` or `switch` chains to check content or storage types.
+* You should be able to test the editor without writing to a real file or database.
+
+## 4. Out of Scope
+
+Real-time collaboration, authentication, rich-text styling (bold, italics), editing or deleting existing content, reopening saved documents, and any user interface.
+
+## 5. Example
+
+A client adds the following, in order:
+
+1. Text: `Hello, World!!`
+2. New line
+3. Image: `image1.png`
+4. New line
+5. Tab space
+6. Text: `This is a sample document.`
+
+Rendering returns the following, and saving writes the same content to the file:
+
+```text
+Hello, World!!
+![Image](image1.png)
+	This is a sample document.
+```
+
+## 6. Expected Behaviour
+
+Your solution should handle these cases:
+
+| Case | Expected result |
+|---|---|
+| Render an empty document | An empty string, with no error |
+| Render the same document twice | The same output both times |
+| Render, then save | The file contains the document exactly once |
+| Add content after rendering | The next render includes the new content |
+| Use two editors with separate documents | Content from one never appears in the other |
+| Saving fails | The caller finds out; the error is not silently ignored |
+
+## 7. Deliverables
+
+1. A short list of **clarifying questions and assumptions**.
+2. A **class diagram** showing classes, interfaces, key methods and relationships.
+3. **Working code** in Java, or another object-oriented language.
+4. A **`main()` method** that builds, renders and saves the example above.
+
+### Suggested timing
+
+| Time | Activity |
+|---|---|
+| 0–5 min | Clarify requirements |
+| 5–20 min | Identify classes and draw the diagram |
+| 20–45 min | Write the code |
+| 45–60 min | Follow-up questions |
 
 ---
 
-## 2. Requirements (Share When Candidate Asks Clarifying Questions)
+# Part B: For the Interviewer
 
-### Functional Requirements
-1. **Add Content Elements:** Users can add different types of elements to a document:
-   * Plain **Text**
-   * **Images** (e.g., via an image file path)
-   * Formatting elements such as **New Lines** and **Tab Spaces**
-2. **Render / Display Document:** The system should be able to render the entire document in order (e.g., returning a formatted string or displaying it on screen).
-3. **Save / Persist Document:** Users should be able to save the rendered document to a storage backend (e.g., a **local file** or a **database**).
-4. **Extensibility:**
-   * Adding a new element type (e.g., **Video**, **Table**, **Audio**) should require minimal changes.
-   * Adding a new storage option (e.g., **Cloud Storage / S3**, **SQL/NoSQL DB**) should require minimal changes.
+**Spoilers below.** Stop here if you have not attempted the problem yet.
 
-### Non-Functional Requirements & Constraints
-* **SOLID Compliance:** The design must strictly adhere to all 5 SOLID principles.
-* **Scalability of Codebase:** Avoid monolithic "God classes" and `if-else` chains for type checking.
-* **Out of Scope (for this round):** Real-time multi-user collaboration (CRDTs/OT), authentication, rich-text styling (bold/italics), and UI/frontend implementation.
+## 8. Answers to Likely Clarifying Questions
 
----
+Share these only when the candidate asks.
 
-## 3. Staged Interviewer Follow-Up Questions
+| Question | Answer |
+|---|---|
+| Can content be inserted in the middle, edited or removed? | Not now. Content is only added to the end |
+| Should an image be loaded or checked? | No. Store only the path |
+| Is there more than one output format? | One for now. Others may come later |
+| Do we save the content objects or the rendered text? | The rendered text |
+| What happens if the file already exists? | Overwrite it |
+| Will several threads use the same document? | No |
 
-Use these questions progressively during the interview to test the candidate's design depth.
+## 9. Follow-Up Questions
 
-### Phase 1: Initial Modeling & Spotting the "Bad Design"
-1. *"If you had to write a quick, naive version of this in a single `DocumentEditor` class, what would it look like—and why does that approach break down in production?"*
-2. *"What are the core entities (nouns) and responsibilities (verbs) in this system?"*
-3. *"How is a Document related to its content elements (Text, Image, etc.)? Is this an **IS-A** or **HAS-A** relationship? Specifically, is it Association, Aggregation, or Composition?"*
+Ask one or two from each level, based on how the candidate is doing.
 
-### Phase 2: SOLID Principles Deep-Dive
-4. **Single Responsibility Principle (SRP):**
-   * *"Right now, if your `DocumentEditor` handles storing elements, rendering them, and saving them to a file, how many reasons does it have to change? How would you split these responsibilities?"*
-5. **Open/Closed Principle (OCP):**
-   * *"Suppose tomorrow our product team wants to support a `VideoElement` or a `TableElement`. Will you need to modify any existing classes or `if-else` blocks in your design? Why or why not?"*
-6. **Liskov Substitution Principle (LSP):**
-   * *"Can any concrete element (like `TextElement` or `ImageElement`) be substituted wherever a generic element is expected without breaking the rendering logic?"*
-7. **Interface Segregation Principle (ISP):**
-   * *"Are your base classes/interfaces lean and focused, or are any subclasses forced to implement methods they don't need?"*
-8. **Dependency Inversion Principle (DIP):**
-   * *"Your editor needs to save the document. If you instantiate `FileStorage` directly inside `DocumentEditor`, what happens when we switch to `DBStorage`? How do you decouple high-level modules from low-level storage details?"*
+### Level 1: Modeling
 
-### Phase 3: Extensibility & Design Trade-offs
-9. *"How would you avoid re-rendering the entire document from scratch every time `renderDocument()` is called if nothing in the document has changed?"*
-10. *"Should rendering logic live inside the `Document` class, inside each element, or in a separate `DocumentRenderer` class? Walk me through the trade-offs."*
-11. *"Suppose we want to add a `CloudStorage` backend next week. Show me exactly what new code you would write and which existing files (if any) you would touch."*
+1. Imagine everything were written in one `DocumentEditor` class. What would go wrong as the product grows?
+   * *Look for:* many reasons to change, growing type checks, and code that is hard to test.
+2. Is the relationship between a document and its content association, aggregation or composition?
+   * *Look for:* a reasoned answer. Composition fits conceptually because the document owns its content. Aggregation can be argued when the content is created outside and passed in.
 
-### Phase 4: Deliverables
-12. **UML Class Diagram:** *"Draw the Class Diagram showing all classes, abstract classes/interfaces, key methods, and exact relationship arrows (inheritance, realization, composition, dependency)."*
-13. **Code Implementation:** *"Write the working, compilable classes (in Java, C++, or your preferred OOP language) along with a `main()` client method demonstrating creating a document, adding text, newlines, tabs, and an image, rendering it, and saving it."*
+### Level 2: SOLID
 
----
+3. **SRP:** For each of your classes, what would cause it to change?
+4. **OCP:** Add a video element now. Which existing files did you touch?
+   * *Look for:* only the client code. Watch for editors with one method per type, such as `addText()` and `addImage()`, which must change for every new type.
+5. **LSP:** One storage class throws an error the others never throw. Is that a problem for the caller?
+   * *Look for:* the interface should define which errors a caller must expect.
+6. **ISP:** We need to load documents too. Would you add `load()` to the storage interface?
+   * *Look for:* the effect on save-only storage, and possibly a separate interface.
+7. **DIP:** How would you test saving without touching the disk?
+   * *Look for:* a fake storage object passed in through the constructor.
 
-## 4. Self-Evaluation / Interviewer Checklist
+### Level 3: Trade-offs and changing requirements
 
-After completing your design, check your solution against these criteria:
+8. We now need HTML output as well as Markdown. What changes in your design?
+   * *Look for:* if each element renders itself, every element changes. The alternative is to move the formatting out, for example with a Visitor, which makes new formats easy but new element types harder.
+9. How would you avoid rendering again when nothing has changed?
+   * *Look for:* caching the result and clearing it on every change. A strong candidate notices that elements with setters can change without the document knowing.
+10. Users want to reopen and edit a saved document. Is saving the rendered text enough?
+    * *Look for:* rendered text loses the structure, so the elements themselves must be stored in a structured form.
+11. How would you add undo and redo?
+    * *Look for:* a history of reversible actions (Command) or saved states (Memento), and the memory cost of each.
+12. What happens if a client gets the list of elements and changes it directly?
+    * *Look for:* a read-only view or a copy.
 
-- [ ] **No God Class:** Content storage, editing orchestration, rendering, and persistence are separated into distinct classes.
-- [ ] **Polymorphic Elements:** Text, Image, NewLine, and Tab elements share a common abstraction (e.g., `DocumentElement`) with a `render()` contract—zero `if (type == "image")` checks.
-- [ ] **Decoupled Persistence:** Storage is abstracted behind an interface/abstract class (e.g., `Persistence`) injected into the editor (Dependency Injection), with concrete implementations like `FileStorage` and `DBStorage`.
-- [ ] **Clean Relationships:** `Document` composes a list of `DocumentElement`s; `DocumentEditor` delegates storage to `Persistence` and content management to `Document`.
-- [ ] **Extensible by Default:** Adding `VideoElement` or `CloudStorage` requires only adding a new class without modifying existing logic.
+## 10. Common Mistakes
+
+* The editor stores content, renders it and writes the file itself.
+* The editor creates its storage object with `new`, so it cannot be replaced.
+* The renderer keeps its output buffer as a field, so a second render repeats the content.
+* The document returns its internal list, so any code can change it.
+* Interfaces are added everywhere without a reason the candidate can explain.
+
+## 11. Evaluation Rubric
+
+Score each area from 0 to 2: **0** = missing, **1** = partly done, **2** = done well and explained.
+
+| Area | What a score of 2 looks like | Score |
+|---|---|---|
+| Requirements | Asks useful questions and states assumptions | /2 |
+| Responsibilities | Content, rendering, storage and coordination are separate | /2 |
+| Extensibility | New content and storage types need only new classes | /2 |
+| Dependencies | Storage is an abstraction passed in from outside | /2 |
+| Class diagram | Relationships are correct and match the code | /2 |
+| Working code | Compiles and handles every case in section 6 | /2 |
+| Trade-offs | Explains the downsides of their own choices | /2 |
+
+**Result out of 14:** 12–14 strong hire, 9–11 hire, 6–8 borderline, 0–5 needs more practice.
+
+## 12. Self-Check
+
+- [ ] No single class handles content, rendering and storage together.
+- [ ] All content types share one abstraction, with no type checks.
+- [ ] Storage is an abstraction passed into the editor.
+- [ ] A new content or storage type needs only a new class, plus the client code that uses it.
+- [ ] Rendering twice gives the same result.
+- [ ] A document's content cannot be changed from outside without going through the document.
+- [ ] The class diagram matches the code.
