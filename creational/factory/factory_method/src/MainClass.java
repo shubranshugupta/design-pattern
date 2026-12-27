@@ -1,12 +1,13 @@
 public class MainClass {
     public static void main(String[] args) throws Exception {
-        ShapeFactory rectangleFactory = new RectangleFactory();
-        rectangleFactory.drawShape();
+        drawShape(new RectangleFactory());
+        drawShape(new SquareFactory());
+        drawShape(new CircleFactory());
+    }
 
-        ShapeFactory squareFactory = new SquareFactory();
-        squareFactory.drawShape();
-
-        ShapeFactory circleFactory = new CircleFactory();
-        circleFactory.drawShape();
+    // Works with any factory, without knowing which shape it creates
+    private static void drawShape(ShapeFactory shapeFactory) {
+        Shape shape = shapeFactory.createShape();
+        shape.draw();
     }
 }

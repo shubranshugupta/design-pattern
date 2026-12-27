@@ -56,7 +56,7 @@ classDiagram
 
 ### Factory Method
 
-`ShapeFactory` becomes an abstract class that declares a factory method, `createShape()`, and uses it in `drawShape()`. The concrete creators (`CircleFactory`, `RectangleFactory`, `SquareFactory`) extend `ShapeFactory` and decide which `Shape` to create. To add a new shape, we add a new product class and a new creator class, without changing the existing ones.
+`ShapeFactory` becomes an abstract class that declares a factory method, `createShape()`. The concrete creators (`CircleFactory`, `RectangleFactory`, `SquareFactory`) extend `ShapeFactory` and decide which `Shape` to create and return. The client calls `createShape()` on any `ShapeFactory` to get the object, without knowing which shape it receives. In larger applications, the superclass can also contain common logic that uses the created object. To add a new shape, we add a new product class and a new creator class, without changing the existing ones.
 
 You can find the implementation of this example in the [code snippet](./factory_method/src).
 
@@ -68,8 +68,7 @@ classDiagram
     }
     class ShapeFactory {
         <<abstract>>
-        #createShape()* Shape
-        +drawShape() void
+        +createShape()* Shape
     }
     Shape <|.. Circle
     Shape <|.. Rectangle
@@ -77,11 +76,12 @@ classDiagram
     ShapeFactory <|-- CircleFactory
     ShapeFactory <|-- RectangleFactory
     ShapeFactory <|-- SquareFactory
-    ShapeFactory ..> Shape : uses
+    ShapeFactory ..> Shape : returns
     CircleFactory ..> Circle : creates
     RectangleFactory ..> Rectangle : creates
     SquareFactory ..> Square : creates
     MainClass ..> ShapeFactory : uses
+    MainClass ..> Shape : uses
 ```
 
 ### Abstract Factory
@@ -157,7 +157,7 @@ classDiagram
 ## 💡 Applicability
 
 - Use **Simple Factory** when there are only a few product types and they rarely change.
-- Use **Factory Method** when a class has a common workflow, but its subclasses should decide which object the workflow uses.
+- Use **Factory Method** when subclasses should decide which object to create, especially when the superclass has a common workflow that uses the object.
 - Use **Abstract Factory** when the client needs several related objects that must match each other.
 
 ## 📝 How to Implement
@@ -171,7 +171,7 @@ classDiagram
 ### Factory Method
 
 1. Define a common interface for the products and implement it in each product class.
-2. Create an abstract creator class that declares the factory method and uses it in its own logic.
+2. Create an abstract creator class that declares the factory method. It can also use this method in its own logic.
 3. Create a subclass of the creator for each product, and override the factory method to return that product.
 
 ### Abstract Factory
@@ -201,7 +201,7 @@ classDiagram
 **Pros**
 
 - New products can be added without changing the existing creators.
-- The common workflow stays in the superclass and does not depend on concrete products.
+- The client depends only on the product interface and the abstract creator when it uses the product.
 
 **Cons**
 

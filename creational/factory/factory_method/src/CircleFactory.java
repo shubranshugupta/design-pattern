@@ -1,7 +1,7 @@
 public class CircleFactory extends ShapeFactory {
 
     @Override
-    protected Shape createShape() {
+    public Shape createShape() {
         return new Circle();
     }
 
