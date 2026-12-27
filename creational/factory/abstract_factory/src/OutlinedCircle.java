@@ -1,7 +1,3 @@
-package shape.outlined;
-
-import shape.Circle;
-
 public class OutlinedCircle implements Circle {
 
     @Override

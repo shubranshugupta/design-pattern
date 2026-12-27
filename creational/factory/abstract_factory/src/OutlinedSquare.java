@@ -1,7 +1,3 @@
-package shape.outlined;
-
-import shape.Square;
-
 public class OutlinedSquare implements Square {
 
     @Override

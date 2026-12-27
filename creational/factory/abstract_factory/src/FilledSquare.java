@@ -1,7 +1,3 @@
-package shape.filled;
-
-import shape.Square;
-
 public class FilledSquare implements Square {
 
     @Override

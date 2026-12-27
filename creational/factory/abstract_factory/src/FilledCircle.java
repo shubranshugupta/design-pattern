@@ -1,7 +1,3 @@
-package shape.filled;
-
-import shape.Circle;
-
 public class FilledCircle implements Circle {
 
     @Override

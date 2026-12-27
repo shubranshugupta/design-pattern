@@ -1,13 +1,15 @@
-import drawing.Drawing;
-import factory.FilledShapeFactory;
-import factory.OutlinedShapeFactory;
-
 public class MainClass {
     public static void main(String[] args) throws Exception {
-        Drawing filledDrawing = new Drawing(new FilledShapeFactory());
-        filledDrawing.draw();
+        drawShapes(new FilledShapeFactory());
+        drawShapes(new OutlinedShapeFactory());
+    }
 
-        Drawing outlinedDrawing = new Drawing(new OutlinedShapeFactory());
-        outlinedDrawing.draw();
+    // Both shapes come from the same factory, so their styles always match
+    private static void drawShapes(ShapeFactory shapeFactory) {
+        Circle circle = shapeFactory.createCircle();
+        Square square = shapeFactory.createSquare();
+
+        circle.draw();
+        square.draw();
     }
 }

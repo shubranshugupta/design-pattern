@@ -20,7 +20,7 @@ The problem grows when shapes come in different styles, such as filled and outli
 
 ## 😀 Solution
 
-All three types solve this problem by giving the creation logic its own place. The examples below use the same shapes, so you can compare the types directly.
+All three types solve this problem by giving the creation logic its own place. The examples below all create shapes, so you can compare the types directly.
 
 ### Simple Factory
 
@@ -86,9 +86,9 @@ classDiagram
 
 ### Abstract Factory
 
-Now each shape comes in two styles, and all shapes in a drawing must have the same style. `ShapeFactory` becomes an interface with one creation method for each shape. `FilledShapeFactory` creates only filled shapes, and `OutlinedShapeFactory` creates only outlined shapes. `Drawing` receives one factory and gets all its shapes from it, so it cannot mix styles.
+Now each shape comes in two styles, filled and outlined, and shapes that are drawn together must have the same style. To keep the example small, it uses only circles and squares. `ShapeFactory` becomes an interface with one creation method for each shape. `FilledShapeFactory` creates only filled shapes, and `OutlinedShapeFactory` creates only outlined shapes. The client method `drawShapes()` receives one factory and gets all its shapes from it, so it cannot mix styles.
 
-To add a new style, we add its shapes and a new factory, without changing `Drawing` or the existing factories. However, adding a new shape, such as a triangle, means changing `ShapeFactory` and every class that implements it.
+To add a new style, we add its shapes and a new factory, without changing `drawShapes()` or the existing factories. However, adding a new shape, such as a triangle, means changing `ShapeFactory` and every class that implements it.
 
 You can find the implementation of this example in the [code snippet](./abstract_factory/src).
 
@@ -104,43 +104,26 @@ classDiagram
     class Square {
         <<interface>>
     }
-    class Rectangle {
-        <<interface>>
-    }
     class ShapeFactory {
         <<interface>>
         +createCircle() Circle
         +createSquare() Square
-        +createRectangle() Rectangle
-    }
-    class Drawing {
-        -Rectangle rectangle
-        -Square square
-        -Circle circle
-        +draw() void
     }
     Shape <|-- Circle
     Shape <|-- Square
-    Shape <|-- Rectangle
     Circle <|.. FilledCircle
     Circle <|.. OutlinedCircle
     Square <|.. FilledSquare
     Square <|.. OutlinedSquare
-    Rectangle <|.. FilledRectangle
-    Rectangle <|.. OutlinedRectangle
     ShapeFactory <|.. FilledShapeFactory
     ShapeFactory <|.. OutlinedShapeFactory
     FilledShapeFactory ..> FilledCircle : creates
     FilledShapeFactory ..> FilledSquare : creates
-    FilledShapeFactory ..> FilledRectangle : creates
     OutlinedShapeFactory ..> OutlinedCircle : creates
     OutlinedShapeFactory ..> OutlinedSquare : creates
-    OutlinedShapeFactory ..> OutlinedRectangle : creates
-    Drawing ..> ShapeFactory : uses
-    Drawing --> Circle
-    Drawing --> Square
-    Drawing --> Rectangle
-    MainClass ..> Drawing : uses
+    MainClass ..> ShapeFactory : uses
+    MainClass ..> Circle : uses
+    MainClass ..> Square : uses
 ```
 
 ## 🔍 Comparison
