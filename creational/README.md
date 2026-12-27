@@ -6,7 +6,7 @@ Creational design patterns are a category of design patterns that focus on objec
 
 1. [**Singleton Pattern**](./singleton): Ensures that a class has only one instance and provides a global point of access to it.
 
-2. [**Factory Method Pattern**](./factory_method): Defines an interface for creating objects, but allows subclasses to decide which class to instantiate.
+2. [**Factory Patterns**](./factory): Move object creation out of the client code. Covers three types: Simple Factory, Factory Method, and Abstract Factory.
 
 3. [**Builder Pattern**](./builder): Separates the construction of a complex object from its representation, allowing the same construction process to create different representations.
 

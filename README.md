@@ -43,7 +43,7 @@ Design principles are general guidelines for writing clean and maintainable code
 
 Design patterns can be categorized into three main types:
 
-1. [**Creational Patterns**](./creational): These patterns focus on object creation mechanisms, providing flexible ways to create objects while hiding the creation logic. Examples include Singleton, Factory Method, and Builder patterns.
+1. [**Creational Patterns**](./creational): These patterns focus on object creation mechanisms, providing flexible ways to create objects while hiding the creation logic. Examples include Singleton, Factory Method, Abstract Factory, and Builder patterns.
 
 2. [**Structural Patterns**](./structural): These patterns deal with the composition of classes and objects, providing ways to form larger structures while keeping them flexible and efficient. Examples include Adapter, Decorator, and Composite patterns.
 
