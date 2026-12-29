@@ -7,6 +7,9 @@ public class MainClass {
         VehicleSpeedAdapter vehicleSpeedAdapter = new VehicleSpeedAdapterImpl(car);
 
         System.out.println("Speed in km/hr: " + car.getSpeed());
-        System.out.println("Speed in m/s: " + vehicleSpeedAdapter.getSpeed());
+        System.out.println("Speed in m/s (object adapter): " + vehicleSpeedAdapter.getSpeed());
+
+        VehicleSpeedAdapter classAdapter = new CarSpeedClassAdapter();
+        System.out.println("Speed in m/s (class adapter): " + classAdapter.getSpeed());
     }
 }

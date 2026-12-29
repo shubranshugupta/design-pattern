@@ -25,6 +25,58 @@ This way, you can make the data source class work with your app without modifyin
     <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
 
+## 🔀 Object Adapter vs Class Adapter
+
+There are two ways to connect an adapter to its adaptee.
+
+### Object Adapter (composition)
+
+The adapter **has an** adaptee. It holds a reference and delegates calls to it. [`VehicleSpeedAdapterImpl`](./src/vehicleadapter/VehicleSpeedAdapterImpl.java) works this way, so it can adapt any `VehicleSpeed`, such as `CarSpeed` or `BikeSpeed`.
+
+```java
+public class VehicleSpeedAdapterImpl implements VehicleSpeedAdapter {
+    private VehicleSpeed vehicleSpeed;
+
+    public VehicleSpeedAdapterImpl(VehicleSpeed vehicleSpeed) {
+        this.vehicleSpeed = vehicleSpeed;
+    }
+
+    public double getSpeed() {
+        return (vehicleSpeed.getSpeed() * 1000) / 3600;
+    }
+}
+```
+
+### Class Adapter (inheritance)
+
+The adapter **is an** adaptee. It extends the adaptee and implements the target interface. [`CarSpeedClassAdapter`](./src/vehicleadapter/CarSpeedClassAdapter.java) works this way, so it can adapt only `CarSpeed`.
+
+```java
+public class CarSpeedClassAdapter extends CarSpeed implements VehicleSpeedAdapter {
+    @Override
+    public double getSpeed() {
+        return (super.getSpeed() * 1000) / 3600;
+    }
+}
+```
+
+> **Note:** `CarSpeedClassAdapter` is also a `VehicleSpeed`, so code expecting km/h could receive it and get m/s instead. The object adapter avoids this because it does not inherit the adaptee's type.
+
+### Comparison
+
+| | Object Adapter | Class Adapter |
+|---|---|---|
+| Relationship | Composition (has-a) | Inheritance (is-a) |
+| Works with adaptee subclasses | Yes, pass in any subclass | No, tied to one class |
+| Can wrap an existing object | Yes | No |
+| Works if the adaptee is `final` | Yes | No |
+| Can override adaptee behaviour | Only by passing in a subclass | Yes, directly |
+| Coupling | Loose | Tight |
+
+Java allows a class to extend only one class, so a class adapter needs the target to be an interface.
+
+**Which to use:** prefer the object adapter by default. Use a class adapter only when you need to override the adaptee's behaviour or access its `protected` members.
+
 ## 💡 Applicability
 
 Use the Adapter pattern when:
