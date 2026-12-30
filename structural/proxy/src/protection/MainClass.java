@@ -1,7 +1,9 @@
+package protection;
+
 import java.util.List;
 
-import employee.*;
-import proxy.*;
+import protection.employee.*;
+import protection.proxy.*;
 
 public class MainClass {
     public static void main(String[] args) throws Exception {

@@ -1,10 +1,10 @@
-package proxy;
+package protection.proxy;
 
 import java.util.List;
 
-import employee.Employee;
-import employee.EmployeeDAO;
-import employee.EmployeeDAOImpl;
+import protection.employee.Employee;
+import protection.employee.EmployeeDAO;
+import protection.employee.EmployeeDAOImpl;
 
 public class EmployeeDAOProxy implements EmployeeDAO {
     private EmployeeDAOImpl employeeDAOImpl;

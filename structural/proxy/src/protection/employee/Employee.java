@@ -1,4 +1,4 @@
-package employee;
+package protection.employee;
 
 public class Employee {
     private int id;
