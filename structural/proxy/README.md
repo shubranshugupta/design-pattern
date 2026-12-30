@@ -19,11 +19,41 @@ The Proxy Design Pattern provides a surrogate or placeholder for another object 
 3. **Proxy (`EmployeeDAOProxy`)**: This is a class that implements the `EmployeeDAO` interface. It has a reference to the real object and controls access to it. It checks the user's permissions before allowing access to the real object.
 4. **Client (`MainClass`)**: This class uses the proxy class to access the real object. It can't access the real object directly, so it uses the proxy class to read and modify the data in the database.
 
-This way, you can restrict access to the real object by using a proxy class. The proxy class checks the user's permissions before allowing access to the real object. For example, you can create an `EmployeeDAOProxy` object and use its `getAllEmployees()` method to read the data from the database. You can find the implementation of this example in the [code snippet](./src). Below is the UML class diagram of the Proxy design pattern.
+This way, you can restrict access to the real object by using a proxy class. The proxy class checks the user's permissions before allowing access to the real object. For example, you can create an `EmployeeDAOProxy` object and use its `getAllEmployees()` method to read the data from the database. You can find the implementation of this example in the [code snippet](./src/protection). Below is the UML class diagram of the Proxy design pattern.
 
 <p align="center">
     <img src="./image/uml_diagram.jpg" height=300 alt="uml diagram"></img>
 </p>
+
+## 🔀 Types of Proxy
+
+All proxies share the same structure. They differ in what they do before or after forwarding a call to the real object. Each type has its own folder with a runnable example:
+
+| Type | What it does | Example |
+| --- | --- | --- |
+| [**Protection Proxy**](./src/protection) | Checks permissions before allowing access | Only an admin can add or delete an employee |
+| [**Virtual Proxy**](./src/virtual) | Delays creating an expensive object until it is needed (lazy loading) | An image is loaded only when it is displayed |
+| [**Remote Proxy**](./src/remote) | Represents an object on another server or process and hides the network calls | A weather service is called over a socket |
+| [**Caching Proxy**](./src/caching) | Stores results and returns them for repeated requests | A repeated product query skips the database |
+| [**Logging Proxy**](./src/logging) | Records each request before forwarding it | Each payment is logged |
+| [**Smart Reference Proxy**](./src/smart_reference) | Performs extra housekeeping when the object is accessed | A shared connection closes after its last user |
+
+To run an example, use its folder name from the `src` directory:
+
+```shell
+cd structural/proxy/src
+javac -d ../bin virtual/MainClass.java
+java -cp ../bin virtual.MainClass
+```
+
+### Proxy vs Similar Patterns
+
+| Pattern | Interface | Purpose |
+| --- | --- | --- |
+| **Proxy** | Same as the real object | Controls access to the object |
+| [**Decorator**](../decorator) | Same as the wrapped object | Adds behaviour to the object |
+| [**Adapter**](../adapter) | Different from the wrapped object | Makes an incompatible interface usable by the client |
+| [**Facade**](../facade) | New, simpler interface | Simplifies the use of a whole subsystem |
 
 ## 💡 Applicability
 
